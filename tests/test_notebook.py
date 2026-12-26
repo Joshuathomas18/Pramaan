@@ -1,7 +1,7 @@
 """Check both browser packaging paths without a GPU, account, or uploaded user file."""
 import base64, json, subprocess, tempfile, os
 from pathlib import Path
-data=json.loads(Path('Depots.json').read_text())
+data=json.loads(Path('samples/Depots.json').read_text())
 with tempfile.TemporaryDirectory() as td:
     tmp=Path(td)
     (tmp/'input').mkdir()

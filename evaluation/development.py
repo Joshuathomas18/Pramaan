@@ -33,6 +33,6 @@ def development(manifest):
     print('SAVED DEV',hashlib.sha256(Path('Development10.zip').read_bytes()).hexdigest())
 
 if __name__=='__main__':
-    z=zipfile.ZipFile('evaluation/Final86.zip')
+    z=zipfile.ZipFile(Path(__file__).resolve().parent / 'archives/Final86.zip')
     a=json.loads(z.read('run.json'))
     development(dict(docs=a['docs'],queries=a['queries'],gold=json.loads(z.read('gold.json'))))

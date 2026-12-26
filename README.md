@@ -1,53 +1,82 @@
-# Pramaan · Patram 1.5 · Track 3
+# Pramaan
 
-[Website](https://pramaan-patram-92.lenskart-vis-3085.chatgpt.site) · [Live upload](https://joshzuzuzzu-pramaan-patram.hf.space/) · [Space code](https://huggingface.co/spaces/JOSHZUZUZZU/pramaan-patram/tree/main)
+**Verify a table value before it reaches a report or payment approval.** Pramaan uses BharatGen’s Patram 1.5-7B to read a document, locate the requested row and column, and decide whether to release an answer or ask for review.
 
-[Watch the 2 min 15 s demo](https://pramaan-patram-92.lenskart-vis-3085.chatgpt.site/demo.html) · [Read the two-page report](Pramaan12_submission.pdf) · [Walkthrough](DEMO.md)
+[**Try the workspace**](https://pramaan-patram-92.lenskart-vis-3085.chatgpt.site/) · [Watch the 2:15 demo](https://pramaan-patram-92.lenskart-vis-3085.chatgpt.site/demo) · [Read the two-page report](docs/Pramaan12_submission.pdf) · [Set up locally](SETUP.md)
 
-Pramaan checks whether a value belongs to the requested row and column before releasing it. Start with the Health Care Index example. A direct read gives 82.40 where the table says 92.40.
+## One digit changes the answer
 
-## Recorded ZeroGPU results
+What was the S&P 500 Health Care Index in 2009? A direct read returned **82.40**. Reading the row in context recovered **92.40**. The source cell is highlighted by hand in this example so you can check the result.
 
-26 previously tested TableVQA-Bench pages, 16 lookups each. Both systems used Patram 1.5-7B.
+[![Financial table with the 2009 Health Care cell highlighted alongside the direct and structured answers](docs/images/verification.jpg)](https://pramaan-patram-92.lenskart-vis-3085.chatgpt.site/)
 
-| System | Correct | Silent errors | Held | Precision | Coverage | Accuracy |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Direct Patram | 357 | 58 | 1 abstention | 86.02% | 99.76% | 85.82% |
-| Pramaan | 400 | 7 | 9 reviews | 98.28% | 97.84% | 96.15% |
+## How often did verification help?
 
-Pramaan corrected 50 errors, held three and repeated five. It introduced two new mistakes. The original holdout accounts for 256 lookups and development for 160. Successful page requests took 20.51 seconds at P95 in the browser for both paths together. Startup and failed requests are excluded.
+On 416 adapted lookups across 26 previously tested [TableVQA-Bench](https://huggingface.co/datasets/terryoo/TableVQA-Bench) pages, **silent errors fell from 58 to 7**. A silent error is a wrong answer released without review. Both paths used the same model weights.
 
-## Run the workspace locally
+| Recorded ZeroGPU run | Direct Patram | Pramaan |
+| :--- | ---: | ---: |
+| Silent errors ↓ | 58 | **7** |
+| Correct answers ↑ | 357 | **400** |
+| Accuracy | 85.82% | **96.15%** |
+| Precision among released answers | 86.02% | **98.28%** |
+| Coverage | 99.76% | 97.84% |
+| Withheld | 1 abstention | 9 reviews |
+| P95 inference per 16 lookups | 4.28 s | 13.20 s |
 
-After installing the dependencies below, run `python -m uvicorn server:app --host 127.0.0.1 --port 8000` and open http://127.0.0.1:8000 for saved examples. New uploads on the public Space depend on shared GPU availability. The replay and CPU evaluation work independently of that quota.
+Pramaan corrected 50 direct errors, held three for review and repeated five. It also introduced two errors. The full comparison took 20.51 seconds at P95 on successful page requests, including upload and queue time. Startup and failures are excluded.
 
-## Reproduce in a clean Python 3.11 environment
+**Check the split.** The combined result includes 160 development questions. On the original 256-question holdout, errors fell from 36 to 6 at 96.48% coverage. These pages were reused for regression testing. The scores describe our own lookups, not an official leaderboard evaluation.
 
-Run from this directory. The default command scores saved generations locally. It needs no model token or GPU.
+[Inspect the outcome log](ui/live.txt) · [Understand the scoring](evaluation/README.md) · [Read the separate Kaggle analysis](docs/RESULTS.md)
 
-    python -m pip install -r requirements.txt
-    python reproduce.py
+## How an answer gets released
 
-For a fresh two-GPU run install Liberation Sans fonts and gpu.txt, provide HF_TOKEN via your environment with gated Patram access, and run python reproduce.py --gpu --output new-run in a new output directory. This reruns the pinned Kaggle pipeline including generated stress cases. The public Space uses a single GPU with BF16 instead of the dual T4 quantized runtime. Timing and predictions can differ. The live recount always reads the original outcome log.
+```mermaid
+flowchart TD
+    A["Page image and requested labels"] --> B["Patram 1.5-7B"]
+    B --> C["Direct answer"]
+    B --> D["Row transcript or cell crop"]
+    D --> E["Check the row, column and value"]
+    C --> F{"Release policy"}
+    E --> F
+    F --> G["Release with evidence"]
+    F --> H["Request review"]
+    F --> I["Abstain when unsupported"]
+```
 
-## Judge walkthrough
+The standard policy can accept a unique row match without agreement from the direct read. A direct answer alone cannot authorize release. The [policy](backend/policy.py) also checks for ambiguous evidence, malformed numbers and instruction-like text. Human edits stay separate from model scores.
 
-1. Inspect example. Check 82.40 against 92.40 in the 2009 Health Care row. The example overlay is hand-marked.
-2. Open Invoice check. The three pre-linked synthetic documents disagree by INR 27,000.
-3. Open Stress lab and choose missing fields or duplicate headings. In Reliability, change the agreement requirement and watch how many correct answers get held.
-4. Open Live results. Inspect the 256-question holdout and the seven observed live failures across 416 questions. Export the field audit.
-5. Open live upload. Use only material permitted for cloud processing. Pick a PDF page or image. Ask “What was revenue in 2024?” or “What is the Budget for Design?” Confirm the proposed labels and click Add lookup. Run up to 16 questions on one page. Suggestions use simple grammar, PDF text where available and prior Patram transcripts. Images require manual labels before a first read. This is table lookup, not unrestricted document chat.
+## Try the three-way invoice check
 
-## Evidence and limitations
+All eleven fields were read correctly. The order and receipt support 500 brackets at ₹250 each, plus ₹22,500 in tax. The invoice claims ₹1,74,500. Pramaan flags the **₹27,000 difference** before approval. This example uses three pre-linked synthetic documents.
 
-A silent error means a wrong nonempty direct answer or incorrect accepted structured answer. Accuracy counts correct releases over all questions. Precision counts correct over released. Coverage counts all released over all questions. Review and abstention remain separate. Text comparison uses NFKC, whitespace normalization and case-insensitive matching. Live scoring used JS lowercase, archived scoring uses Python casefold. See RESULTS.md for historical Kaggle evidence and diagnostics.
+<details>
+<summary>View the purchase order, invoice and goods receipt</summary>
 
-The evaluation folder contains the saved Kaggle images, prompts, generations and labelled lookups. The live.txt file contains page ID, direct time, structured time, browser time, direct outcomes and Pramaan outcomes in original order. C correct, E error, R review, A abstain. Live answer strings were not preserved. These outcomes can be counted but cannot be independently rescored from raw live answers. They overlap the Kaggle data. The live run completed 16 holdout pages and 10 development pages before quota stopped it. No stress page is included in that live score. The 320 synthetic cases use two ledgers with ten treatments, including simulated pen strokes. The live sample is not unseen.
+![The invoice check shows the three documents and holds the invoice for a ₹27,000 difference](docs/images/invoice.jpg)
 
-Patram reads the image. The pipeline links labels to cells, reads cell crops or matching rows in context and applies the frozen standard policy. Field suggestions never populate answers. The single-GPU server uses a private token and an authenticated callback to its own Space. Configure your own hostname before self-hosting. GPU budget limits are in-memory and reset on process restart. Never commit credentials.
+</details>
 
-Source images and adapted questions from terryoo/TableVQA-Bench (CC BY 4.0), https://huggingface.co/datasets/terryoo/TableVQA-Bench . Original model at https://huggingface.co/bharatgenai/Patram1.5-7B . Weights excluded.
+## Run it
 
-## Package the hosted interface
+With dependencies installed, run `python reproduce.py` to rescore the archived Kaggle generations and recount the recorded ZeroGPU outcomes on CPU. The live run retained outcome labels only. Fresh uploads use a shared GPU and may queue.
 
-Run `python space/build_workspace.py` from the repository root to create space/workspace.zip from the tracked UI files. Run `python space/evaluate.py` to check the packaged evidence. See [Space setup](space/README.md) before deploying. The main CPU evaluation runs without this build step.
+[Setup and testing](SETUP.md) · [Judge walkthrough](docs/DEMO.md) · [Upload a table](https://joshzuzuzzu-pramaan-patram.hf.space/)
+
+## Repository map
+
+| Directory | What lives here |
+| --- | --- |
+| [backend/](backend/) | Frozen inference engine, release policy and result export |
+| [ui/](ui/) | Browser workspace, document images and recorded examples |
+| [evaluation/](evaluation/) | Scoring code, original archives, checksums and result tables |
+| [space/](space/) | Standalone single-GPU Hugging Face deployment |
+| [notebooks/](notebooks/) | Kaggle template and browser notebook builder |
+| [samples/](samples/) | Synthetic logistics page and example outputs |
+| [tests/](tests/) | API, replay, policy and notebook checks |
+| [docs/](docs/) | Walkthrough, evaluation notes, screenshots, report and video |
+
+### Credits
+
+Built for BharatGen Patram Innovision, Track 3 · Zero Silent Errors. [Patram 1.5-7B](https://huggingface.co/bharatgenai/Patram1.5-7B) weights are excluded. Table images and adapted lookups come from terryoo’s [TableVQA-Bench](https://huggingface.co/datasets/terryoo/TableVQA-Bench) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Images were converted to WebP for the viewer. [Font license](ui/OFL.txt).

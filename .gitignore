@@ -3,7 +3,7 @@ __pycache__/
 .env*
 *.pyc
 results10/
-Pramaan_run.json
+/Pramaan_run.json
 rerun.json
 reproduction/
 

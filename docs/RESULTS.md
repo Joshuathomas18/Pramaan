@@ -41,4 +41,4 @@ The serial control routed inference to one resident T4 while retaining two loade
 
 ## Audit map
 
-Start with evaluation/metrics10.csv. Open transitions.csv for paired gains and losses and error_audit.csv for individual failures. sweep.csv varies visual similarity thresholds and agreement without new model calls. The threshold affects anchored crops only. Raw similarity is not a calibrated probability. FROZEN.sha256 identifies the pre-run code and holdout manifest. Historical records under evaluation are retained for context.
+Start with evaluation/results/metrics10.csv. Open transitions.csv for paired gains and losses and error_audit.csv for individual failures. sweep.csv varies visual similarity thresholds and agreement without new model calls. The threshold affects anchored crops only. Raw similarity is not a calibrated probability. evaluation/FROZEN.sha256 identifies the pre-run code and holdout manifest. Earlier experiments are available in Git history.

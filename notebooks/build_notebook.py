@@ -5,7 +5,7 @@ root=Path(__file__).parent
 nb=json.loads((root/'Pramaan_Kaggle.ipynb').read_text())
 nb['cells'][0]['source']=['# Pramaan · Private judge run\n','This notebook contains your lookup labels and may contain the entire source file. Keep it private. Use a permitted sample. Select T4 x2, enable Internet and attach your own HF_TOKEN with Patram access in Add-ons → Secrets. If the file was not embedded, attach the original under Input. Run All. The pinned model loads custom code. Results include a copy of the selected page.']
 for i,f in enumerate(['engine.py','policy.py','bundle.py'],2):
-    assert ''.join(nb['cells'][i]['source'])=='%%writefile '+f+'\n'+(root/f).read_text()
+    assert ''.join(nb['cells'][i]['source'])=='%%writefile '+f+'\n'+(root.parent/'backend'/f).read_text()
 nb['cells'][-2]['source']="""import os, json, base64, hashlib, torch
 from pathlib import Path
 from kaggle_secrets import UserSecretsClient
@@ -39,4 +39,4 @@ display(Image(data=base64.b64decode(result['png']),width=860))
 display(pd.DataFrame([dict(Row=x['r'],Column=x['c'],Direct=x['p'],Candidate=x['v'],Decision=x['status'],Released=x['answer'],Reason=x['reason']) for x in result['rows']]))
 print('Download Pramaan_run.json from Output and open it in the Pramaan workspace. Stop the GPU session when finished.')
 """.splitlines(True)
-(root/'ui/notebook.js').write_text('const judgeTemplate='+json.dumps(nb)+';\n')
+(root.parent/'ui/notebook.js').write_text('const judgeTemplate='+json.dumps(nb)+';\n')

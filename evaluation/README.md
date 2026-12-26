@@ -1,16 +1,41 @@
-# Pramaan 9.2 | Kaggle development and holdout audit
-The release candidate uses the same Patram weights. It splits uncertain rows between two T4 workers, balances the crop workload and keeps compact ordinal keys together. It cleans the space after a leading currency symbol, checks for implausible numeric values on selected headers and rejects suspect grid origins. A unique row and column in the transcription can now supply an answer without a second agreeing direct read. Single row reads are marked pending for reuse even if released immediately. They must be distinguished from independently corroborated values in the UI. The cache stores only anchored results as reusable in this version.
+# Reading the evaluation
 
-## Results and decision
-The 512-question development set was repeatedly inspected. The 256-question holdout used 16 distinct additional images, nine vWTQ, four vTabFact and three financial tables. The same model served both versions with alternating order on the holdout. Stage 9.2 reduced errors from 11 to 6 and preserved all 215 correct releases on those 16 pages. It fixed six mistakes and recovered 20 reviews. One review became an error when the Colorado-Kansas row merged two service areas. Three other mismatches involved split words, one a missing accent and one a shortened date. These all count under unchanged strict scoring.
+Run `python reproduce.py` from the repository root. See [setup](../SETUP.md) for dependencies and fresh inference.
 
-Recommendation: start the product with 9.2 as a candidate. Show the source and uncertainty of single-read answers. Keep the option to review ambiguous rows. Measure user-visible upload and extraction times on the intended documents before claiming a service target. The holdout P95 is 27.20 seconds and only 16 pages contribute to it. The test establishes neither a ceiling nor reliable sub-24-second performance. It covers generated single-cell lookups on selected tables, with no broad document or unanswerable evaluation.
+## Two runs, two kinds of evidence
 
-## Files and reproduction
-Run python compare.py with Python 3.11 and numpy to regenerate summary.csv, paired.csv (development) and hold.csv (holdout). This checks paired data and disjoint image hashes and label pairs across the two samples. The replay column is a diagnostic from saved 8.6 candidates. Use outcome for actual 9.2. Treat CSV values as text.
+| Evidence | What you can verify |
+| --- | --- |
+| [ZeroGPU log](../ui/live.txt) | Recount recorded outcomes and page timings. Raw answer strings were not retained. |
+| [Kaggle archives](archives/) | Rescore the original generations against reference values. |
+| [Release checksums](FROZEN.sha256) | Check frozen inference, policy, benchmark and manifest files before scoring. |
 
-Final86.zip is the corrected historical baseline. Stage9.zip is the first full run. Stage91.zip contains five revised pages with unchanged pages inherited from Stage9.zip. Stage92.zip is the full repeat. Hold9.zip contains both holdout arms, their references and raw calls. Timing is wall time for 16 questions per resident page, including cache writes but excluding model startup, downloading and PDF rendering. P95 uses linear interpolation. Precision is correct divided by released, accuracy is correct divided by all, coverage is released divided by all. A blank counts as review. Strict matching uses case folding, NFKC and collapsed whitespace.
+These runs overlap. Keep their totals separate. The original holdout has 16 pages of 16 adapted lookups each. The direct model made 36 errors in the ZeroGPU run and 39 in the Kaggle run. Both structured runs made six errors there. Runtime, precision format and inference settings differ.
 
-For GPU reproduction import Pramaan92.ipynb into a new private Kaggle notebook with two T4s, Internet and an attached authorized HF_TOKEN. Run all once in a clean runtime. It loads pinned Patram remote code and recreates the Stage 9 runs plus both holdout arms. Keep the included historical Final86.zip for comparison. The raw benchmark files include the exact experiment cells. The development timing used one CPU thread for 9.2 including threadpool limits. The holdout sets the PyTorch thread count per arm without a separate BLAS limit. No component speedup can be isolated. Timing will vary.
+In each log line the columns are page ID, direct seconds, structured seconds, browser seconds, direct outcomes and Pramaan outcomes. Each outcome string contains 16 ordered letters. C means correct, E means wrong release, R means review and A means abstain. Page prefixes h and d identify original holdout and development. The ZeroGPU run completed 16 holdout and 10 development pages before quota ran out.
 
-Images and references adapted from terryoo/TableVQA-Bench https://huggingface.co/datasets/terryoo/TableVQA-Bench under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ with generated coordinate questions. Model https://huggingface.co/bharatgenai/Patram1.5-7B. Weights and images are not bundled.
+| Metric | Calculation |
+| --- | --- |
+| Accuracy | Correct / all lookups |
+| Precision | Correct / released |
+| Coverage | Released / all lookups |
+| Review rate | Reviews / all lookups |
+| Silent errors | Incorrect released answers |
+| P95 | 95th percentile across pages, with linear interpolation |
+
+Text comparison normalizes Unicode and whitespace. The live scorer uses JavaScript lowercase and the archived scorer uses Python casefold. Formatting and accent differences can count as errors.
+
+## Archive inventory
+
+| File | Purpose |
+| --- | --- |
+| [Final10.zip](archives/Final10.zip) | Prior holdout, synthetic stress cases and purchase example |
+| [Development10.zip](archives/Development10.zip) | Recorded development responses for 512 lookups |
+| [Final86.zip](archives/Final86.zip) | Original development definitions and direct replay fixture |
+| [Stage92.zip](archives/Stage92.zip) | Structured responses needed by the API regression test |
+
+## Inspect the Kaggle results
+
+[Metrics](results/metrics10.csv) · [Error audit](results/error_audit.csv) · [Paired transitions](results/transitions.csv) · [Threshold sweep](results/sweep.csv) · [Analysis and limitations](../docs/RESULTS.md)
+
+The synthetic test reuses two ledgers under ten conditions. Its 320 lookups are correlated. Stricter agreement produced zero silent errors there while withholding 58 answers. That result did not generalize to the prior holdout.

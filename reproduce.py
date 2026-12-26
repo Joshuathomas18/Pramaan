@@ -2,15 +2,15 @@
 from pathlib import Path
 import sys,subprocess,hashlib,tempfile
 root=Path(__file__).resolve().parent
-for line in (root/'FROZEN.sha256').read_text().splitlines():
+for line in (root/'evaluation/FROZEN.sha256').read_text().splitlines():
     digest,name=line.split()
     if hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest:raise ValueError('Changed '+name)
 args=sys.argv[1:]
 if '--output' not in args: args+=['--output',str(Path(tempfile.mkdtemp())/'scores')]
-subprocess.run([sys.executable,str(root/'run_evaluation.py'),*args],check=True)
+subprocess.run([sys.executable,str(root/'evaluation/run_evaluation.py'),*args],check=True)
 print('Live outcome recount only, not a new inference run',flush=True)
-from collections import Counter
-log=[r.split() for r in (root/'live.txt').read_text().splitlines()]
+
+log=[r.split() for r in (root/'ui/live.txt').read_text().splitlines()]
 assert len({x[0] for x in log})==len(log)==26
 for group in ('h','d',''):
     sub=[r for r in log if r[0].startswith(group)]

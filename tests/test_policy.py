@@ -2,7 +2,10 @@
 import sys, json, os
 from pathlib import Path
 from unittest.mock import patch
-from score10 import load,ev,score
+root = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(root / 'backend'), str(root / 'evaluation')]
+from score10 import load,score
+ev = root / 'evaluation/archives'
 from policy import decide
 import engine
 def check():

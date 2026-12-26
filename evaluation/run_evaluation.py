@@ -1,7 +1,11 @@
 """One command to score all archives or rerun inference before scoring."""
 from pathlib import Path
 import argparse, os, subprocess, sys, tempfile, shutil, json, zipfile
-root=Path(__file__).resolve().parent
+here = Path(__file__).resolve().parent
+root = here.parent
+archives = here / 'archives'
+backend = root / 'backend'
+sys.path.insert(0, str(backend))
 def run():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--gpu',action='store_true',help='Rerun all images with two GPUs and model access before scoring')
@@ -12,14 +16,14 @@ def run():
     (dst/'evaluation').mkdir()
     (dst/'ui/assets').mkdir(parents=True)
     for name in ['score10.py','diagnostics.py','policy.py','hold_manifest.json']:
-        shutil.copy2(root/name,dst/name)
-    paths=[root/'evaluation'/name for name in ('Final10.zip','Development10.zip')]
-    smoke=root/'Depots.json'
+        shutil.copy2((backend if name == 'policy.py' else here) / name, dst/name)
+    paths=[archives/name for name in ('Final10.zip','Development10.zip')]
+    smoke=root/'samples/Depots.json'
     os.chdir(dst)
     if a.gpu:
         import engine, benchmark, development, unseen
         benchmark.bench()
-        with zipfile.ZipFile(root/'evaluation/Final86.zip') as z:
+        with zipfile.ZipFile(archives/'Final86.zip') as z:
             old=json.loads(z.read('run.json'))
             development.development(dict(docs=old['docs'],queries=old['queries'],gold=json.loads(z.read('gold.json'))))
         unseen.smoke()

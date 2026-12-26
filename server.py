@@ -8,6 +8,8 @@ from fastapi import FastAPI, HTTPException, UploadFile, Form, Response,Request
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+# Preserve the flat module imports used by the frozen Kaggle runtime.
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'backend'))
 LIVE = os.getenv('PRAMAAN_LIVE')=='1'
 lock=threading.Lock()
 pdf_lock=threading.Lock()

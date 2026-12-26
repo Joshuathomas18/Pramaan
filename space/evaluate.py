@@ -11,8 +11,7 @@ def metrics(label,mask):
 def main():
  with zipfile.ZipFile(root/'workspace.zip') as z:
   pages=json.loads(z.read('ui/runs.js').decode().split('=',1)[1].strip().rstrip(';'))['pages']
- with zipfile.ZipFile(root/'judge.zip') as z:
-  live=[l.split() for l in z.read('live.txt').decode().splitlines()]
+  live=[l.split() for l in z.read('ui/live.txt').decode().splitlines()]
  print('Source / method / N / correct / silent / review / abstain / accuracy / precision / coverage')
  assert len(set(x[0] for x in live))==26
  for prefix in ['h','d','']:

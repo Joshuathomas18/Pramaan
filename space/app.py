@@ -8,8 +8,6 @@ import engine
 
 with zipfile.ZipFile("workspace.zip") as archive:
     archive.extractall("web")
-with zipfile.ZipFile("judge.zip") as archive:
-    archive.extractall("web/ui")
 from labels import labels
 ready = bool(os.getenv("HF_TOKEN"))
 if ready:
