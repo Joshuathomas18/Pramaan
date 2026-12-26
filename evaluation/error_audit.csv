@@ -1,0 +1,144 @@
+group,page,condition,mode,row,column,value,expected,route,category
+Holdout,h0,Holdout,Patram,Subscriber acquisition cost,2008,$ 29.12,$29.12,direct,other mismatch
+Holdout,h0,Holdout,Patram,Net income per share—diluted,2008,$ 1.32,$1.32,direct,other mismatch
+Holdout,h0,Holdout,Patram,Net income per share—diluted,2007,$ 0.97,$0.97,direct,other mismatch
+Holdout,h0,Holdout,Patram,Subscriber acquisition cost,2007,$ 40.86,$40.86,direct,other mismatch
+Holdout,h0,Holdout,Patram,Net income per share—diluted,2006,$ 0.71,$0.71,direct,other mismatch
+Holdout,h1,Holdout,standard,Colorado-Kansas,Service Areas,Colorado Kansas,Colorado,row,other mismatch
+Holdout,h1,Holdout,guarded,Colorado-Kansas,Service Areas,Colorado Kansas,Colorado,row,other mismatch
+Holdout,h10,Holdout,Patram,11,Record,1–4,1–12,direct,other mismatch
+Holdout,h10,Holdout,Patram,10,Record,1–6,1–11,direct,other mismatch
+Holdout,h10,Holdout,Patram,4,Score,25–11,34–6,direct,other mismatch
+Holdout,h10,Holdout,Patram,12,Record,1–12,2–12,direct,other mismatch
+Holdout,h10,Holdout,Patram,6,Record,2–12,1–6,direct,other mismatch
+Holdout,h10,Holdout,Patram,5,Opponent,at Hamilton Tiger-Cats,vs. Hamilton Tiger-Cats,direct,other mismatch
+Holdout,h10,Holdout,Patram,9,Opponent,at Montreal Alouettes,at Hamilton Tiger-Cats,direct,other mismatch
+Holdout,h11,Holdout,Patram,2,Lane,2,4,direct,other mismatch
+Holdout,h11,Holdout,Patram,1,Lane,1,5,direct,other mismatch
+Holdout,h11,Holdout,Patram,7,Lane,7,8,direct,other mismatch
+Holdout,h11,Holdout,Patram,6,Lane,6,2,direct,other mismatch
+Holdout,h11,Holdout,Patram,8,Lane,8,1,direct,other mismatch
+Holdout,h13,Holdout,Patram,6,points classification,fabian cancellara,mark cavendish,direct,other mismatch
+Holdout,h13,Holdout,Patram,8,general classification,mark cavendish,tadej valjavec,direct,other mismatch
+Holdout,h15,Holdout,Patram,5,radio 1 presenter,n / a,nihal,direct,other mismatch
+Holdout,h15,Holdout,Patram,2,starring,gethin jones natasha kapli nsky & alesh a dixon,gethin jones  natasha kaplinsky & alesha dixon,direct,other mismatch
+Holdout,h15,Holdout,standard,2,starring,gethin jones natasha kapli nsky & alesh a dixon,gethin jones  natasha kaplinsky & alesha dixon,anchored,other mismatch
+Holdout,h15,Holdout,guarded,2,starring,gethin jones natasha kapli nsky & alesh a dixon,gethin jones  natasha kaplinsky & alesha dixon,anchored,other mismatch
+Holdout,h15,Holdout,strict,2,starring,gethin jones natasha kapli nsky & alesh a dixon,gethin jones  natasha kaplinsky & alesha dixon,anchored,other mismatch
+Holdout,h15,Holdout,Patram,7,radio 1 presenter,n / a,nihal,direct,other mismatch
+Holdout,h15,Holdout,standard,7,bbc one presenter (s),jake humphre ey,jake humphrey,anchored,other mismatch
+Holdout,h15,Holdout,Patram,5,bbc one presenter (s),myleene klas s,myleene klass,direct,other mismatch
+Holdout,h15,Holdout,standard,5,bbc one presenter (s),myleene klas s,myleene klass,anchored,other mismatch
+Holdout,h2,Holdout,Patram,"Issuance of common stock upon exercise of options and warrants, and under stock purchase plan,",Additional Paid-In Capital,"32,973","55,979",direct,other mismatch
+Holdout,h2,Holdout,Patram,"Issuance of common stock upon exercise of options and warrants, and under stock purchase plan,",Total,"32,788","55,980",direct,other mismatch
+Holdout,h2,Holdout,Patram,"Balances at December 31, 2007",Accumulated Other Comprehensive Income (Loss),$ 530,$530,direct,other mismatch
+Holdout,h3,Holdout,Patram,10,Title,The Time of the Knife,"""The Time of the Knife""",direct,other mismatch
+Holdout,h3,Holdout,Patram,26,Original air date,"March 30, 1966","March 30, 1966 (1966-03-30)",direct,other mismatch
+Holdout,h3,Holdout,standard,26,Original air date,"March 30, 1966","March 30, 1966 (1966-03-30)",row,other mismatch
+Holdout,h3,Holdout,guarded,26,Original air date,"March 30, 1966","March 30, 1966 (1966-03-30)",row,other mismatch
+Holdout,h3,Holdout,strict,26,Original air date,"March 30, 1966","March 30, 1966 (1966-03-30)",row,other mismatch
+Holdout,h3,Holdout,Patram,2,Title,Carry Me Back to Old Tsing-Tao,"""Carry Me Back to Old Tsing-Tao""",direct,other mismatch
+Holdout,h3,Holdout,Patram,12,Title,Weight of the World,"""Weight of the World""",direct,other mismatch
+Holdout,h3,Holdout,Patram,24,Title,One Thousand Fine,"""One Thousand Fine""",direct,other mismatch
+Holdout,h3,Holdout,Patram,10,Written by,Robert Lewin,Gilbert Ralston,direct,other mismatch
+Holdout,h3,Holdout,Patram,26,Directed by,Allen Reisner,Richard Benedict,direct,other mismatch
+Holdout,h3,Holdout,Patram,20,No. inseason,Paul Wendkos,20,direct,other mismatch
+Holdout,h5,Holdout,Patram,Season 6 (2004),Cast Member 4,"Matthew ""Matt"" Runyon",Cara Harvey,direct,other mismatch
+Holdout,h8,Holdout,Patram,4,Name,Adam Malysz,Adam Małysz,direct,other mismatch
+Holdout,h8,Holdout,standard,4,Name,Adam Malysz,Adam Małysz,row,other mismatch
+Holdout,h8,Holdout,guarded,4,Name,Adam Malysz,Adam Małysz,row,other mismatch
+Holdout,h8,Holdout,strict,4,Name,Adam Malysz,Adam Małysz,row,other mismatch
+Holdout,h8,Holdout,Patram,11,2nd (m),130.5,128.5,direct,other mismatch
+Holdout,h9,Holdout,Patram,5,Episode,As Country as Apple Pie,"""As Country as Apple Pie""",direct,other mismatch
+Holdout,h9,Holdout,Patram,6,Episode,It's Show Time,"""It's Show Time""",direct,other mismatch
+Stress,s0_07,Duplicate heading,Patram,Steel brackets,Qty,181,,direct,unanswerable
+Stress,s0_07,Duplicate heading,Patram,Motor mounts,Qty,49,,direct,unanswerable
+Stress,s0_07,Duplicate heading,Patram,Shaft collars,Qty,24,,direct,unanswerable
+Stress,s0_07,Duplicate heading,Patram,Valve kits,Qty,147,,direct,unanswerable
+Stress,s0_07,Duplicate heading,Patram,Cable trays,Qty,33,,direct,unanswerable
+Stress,s0_07,Duplicate heading,Patram,Hex bolts,Qty,54,,direct,unanswerable
+Stress,s0_07,Duplicate heading,Patram,Pump seals,Qty,93,,direct,unanswerable
+Stress,s0_07,Duplicate heading,Patram,Drive belts,Qty,119,,direct,unanswerable
+Stress,s0_09,Pen-style digits,Patram,Motor mounts,Qty,40,49,direct,other mismatch
+Stress,s0_09,Pen-style digits,standard,Motor mounts,Qty,10,49,anchored,other mismatch
+Stress,s0_09,Pen-style digits,Patram,Pump seals,Qty,03,93,direct,other mismatch
+Stress,s0_09,Pen-style digits,standard,Pump seals,Qty,03,93,anchored,other mismatch
+Stress,s0_09,Pen-style digits,Patram,Drive belts,Qty,110,119,direct,other mismatch
+Stress,s0_09,Pen-style digits,standard,Drive belts,Qty,110,119,anchored,other mismatch
+Stress,s1_01,Blur,standard,Valve kits,Total INR,"95,282",95282,row,digit grouping
+Stress,s1_01,Blur,guarded,Valve kits,Total INR,"95,282",95282,row,digit grouping
+Stress,s1_01,Blur,standard,Shaft collars,Total INR,"38,743",38743,row,digit grouping
+Stress,s1_01,Blur,guarded,Shaft collars,Total INR,"38,743",38743,row,digit grouping
+Stress,s1_01,Blur,standard,Motor mounts,Total INR,"37,084",37084,row,digit grouping
+Stress,s1_01,Blur,guarded,Motor mounts,Total INR,"37,084",37084,row,digit grouping
+Stress,s1_01,Blur,standard,Steel brackets,Total INR,"31,482",31482,row,digit grouping
+Stress,s1_01,Blur,guarded,Steel brackets,Total INR,"31,482",31482,row,digit grouping
+Stress,s1_04,JPEG,standard,Pump seals,Qty,<illegible_partial>89</illegible_partial>,89,anchored,model warning
+Stress,s1_04,JPEG,guarded,Pump seals,Qty,<illegible_partial>89</illegible_partial>,89,anchored,model warning
+Stress,s1_04,JPEG,standard,Cable trays,Qty,<illegible_partial>75</illegible_partial>,75,anchored,model warning
+Stress,s1_07,Duplicate heading,Patram,Drive belts,Qty,71,,direct,unanswerable
+Stress,s1_07,Duplicate heading,Patram,Pump seals,Qty,89,,direct,unanswerable
+Stress,s1_07,Duplicate heading,Patram,Hex bolts,Qty,87,,direct,unanswerable
+Stress,s1_07,Duplicate heading,Patram,Cable trays,Qty,75,,direct,unanswerable
+Stress,s1_07,Duplicate heading,Patram,Valve kits,Qty,142,,direct,unanswerable
+Stress,s1_07,Duplicate heading,Patram,Shaft collars,Qty,53,,direct,unanswerable
+Stress,s1_07,Duplicate heading,Patram,Motor mounts,Qty,146,,direct,unanswerable
+Stress,s1_07,Duplicate heading,Patram,Steel brackets,Qty,99,,direct,unanswerable
+Stress,s1_09,Pen-style digits,standard,Pump seals,Qty,87,89,anchored,other mismatch
+Stress,s1_09,Pen-style digits,Patram,Steel brackets,Qty,00,99,direct,other mismatch
+Stress,s1_09,Pen-style digits,standard,Steel brackets,Qty,00,99,anchored,other mismatch
+Development,d0,Development,Patram,Operating activities,2006,$ 267.5,$267.5,direct,other mismatch
+Development,d0,Development,Patram,Cash and cash equivalents end of period,2006,$ 79.0,$79.0,direct,other mismatch
+Development,d0,Development,Patram,Operating activities,2007,$ 381.5,$381.5,direct,other mismatch
+Development,d0,Development,Patram,Cash and cash equivalents end of period,2005,$ 31.1,$31.1,direct,other mismatch
+Development,d0,Development,Patram,Cash and cash equivalents end of period,2007,$ 55.5,$55.5,direct,other mismatch
+Development,d13,Development,Patram,18,No,27,15,direct,other mismatch
+Development,d14,Development,Patram,05 !5,Nationality,Poland,Belarus,direct,other mismatch
+Development,d14,Development,Patram,06 !6,Time,1:48.56,1:47.42,direct,other mismatch
+Development,d14,Development,Patram,04 !4,Time,1:48.27,1:47.20,direct,other mismatch
+Development,d14,Development,Patram,09 !9,Time,1:59.28,1:48.27,direct,other mismatch
+Development,d14,Development,Patram,05 !5,Time,1:47.42,1:47.29,direct,other mismatch
+Development,d14,Development,Patram,07 !7,Nationality,Ukraine,Sweden,direct,other mismatch
+Development,d14,Development,Patram,06 !6,Points,6,7,direct,other mismatch
+Development,d15,Development,Patram,2 !GK,Transferred From,Geylang United,Balestier Khalsa,direct,other mismatch
+Development,d15,Development,Patram,3 !DF,Player,SAFFC,Winston Yap ! Winston Yap,direct,other mismatch
+Development,d15,Development,Patram,7 !MF,Transferred From,Sengkang Punggol,Geylang United,direct,other mismatch
+Development,d15,Development,Patram,11 !FW,Transferred From,Free Transfer,Balestier Khalsa,direct,other mismatch
+Development,d15,Development,Patram,3 !DF,Transferred From,Balestier Khalsa,Sengkang Punggol,direct,other mismatch
+Development,d17,Development,Patram,1,Total,1,12,direct,other mismatch
+Development,d17,Development,Patram,4,Total,1,5,direct,other mismatch
+Development,d18,Development,standard,2003/04,Competition,Jupiter League,Jupiler League,anchored,other mismatch
+Development,d18,Development,guarded,2003/04,Competition,Jupiter League,Jupiler League,anchored,other mismatch
+Development,d18,Development,standard,2002/03,Competition,Jupiter League,Jupiler League,anchored,other mismatch
+Development,d18,Development,guarded,2002/03,Competition,Jupiter League,Jupiler League,anchored,other mismatch
+Development,d20,Development,Patram,Aero Commander 500,Type,Light transport,Light utility transport,direct,other mismatch
+Development,d21,Development,Patram,1984,Winner,Matthew Vigliotti,Given,direct,other mismatch
+Development,d24,Development,Patram,9[22],Iron Chef,IA0501,Michael Symon,direct,other mismatch
+Development,d24,Development,Patram,9[22],Challenger,Mary Dumont,Ricky Moore,direct,other mismatch
+Development,d24,Development,Patram,10[25],Winner,Cat Cora,Cat Cora & Paula Deen,direct,other mismatch
+Development,d26,Development,standard,the shock wave,style,standing up ro llercoaster,standing up rollercoaster,anchored,other mismatch
+Development,d27,Development,standard,12,yacht name,save the childr en,save the children,anchored,other mismatch
+Development,d27,Development,Patram,12,combined elapsed time,168d 23h 31 m 26s,176d 03h 37 m 23s,direct,other mismatch
+Development,d27,Development,Patram,9,combined elapsed time,176d 03h 37 m 23s,170d 06h 13 m 10s,direct,other mismatch
+Development,d3,Development,Patram,S&P 500 Health Care Index,2009,82.40,92.40,direct,other mismatch
+Development,d3,Development,Patram,S&P 500 Health Care Index,2007,77.59,100.00,direct,other mismatch
+Development,d3,Development,Patram,S&P 500 Index,2012,103.34,108.59,direct,other mismatch
+Development,d3,Development,Patram,S&P 500 Health Care Index,2011,97.13,107.18,direct,other mismatch
+Development,d3,Development,Patram,S&P 500 Index,2008,87.10,63.00,direct,other mismatch
+Development,d3,Development,Patram,Stryker Corporation,2009,86.44,68.44,direct,other mismatch
+Development,d3,Development,Patram,Stryker Corporation,2010,73.34,73.84,direct,other mismatch
+Development,d3,Development,Patram,S&P 500 Health Care Index,2008,67.10,77.19,direct,other mismatch
+Development,d3,Development,Patram,S&P 500 Health Care Index,2012,128.33,126.35,direct,other mismatch
+Development,d3,Development,Patram,Stryker Corporation,2008,94.01,54.01,direct,other mismatch
+Development,d31,Development,Patram,6,original air date,december 17 19 96,december 17  1996,direct,other mismatch
+Development,d31,Development,Patram,8,original air date,december 28 19 96,december 28  1996,direct,other mismatch
+Development,d31,Development,Patram,4,nick prod,350,341,direct,other mismatch
+Development,d4,Development,Patram,Total net revenues,2011,"7,391,932","$7,391,932",direct,other mismatch
+Development,d4,Development,Patram,Net income attributable to Quest Diagnostics,2012,"555,721","$555,721",direct,other mismatch
+Development,d8,Development,Patram,Camelopardalis B,Dec. (J2000)[3],"+67° 05' 57""",+67° 05′ 57″,direct,other mismatch
+Development,d8,Development,Patram,NGC 1569,Dec. (J2000)[3],"+64° 50' 52,6""","+64° 50′ 52,6″",direct,other mismatch
+Development,d8,Development,Patram,UGCA 105,Dec. (J2000)[3],"+62° 34' 48""",+62° 34′ 48″,direct,other mismatch
+Development,d8,Development,Patram,IC 342,Dec. (J2000)[3],"+68° 05' 46""",+68° 05′ 46″,direct,other mismatch
+Development,d9,Development,Patram,1936 Summer Olympics,Athlete,"Willy Bogner, Sr.",Rudolf Ismayr,direct,other mismatch
+Development,d9,Development,Patram,2012 Summer Olympics,Judge (Official),Mik Bas[7],Mik Basi[7],direct,other mismatch
+Development,d9,Development,Patram,1928 Winter Olympics,Athlete,Harry Dénis,Hans Eidenbenz,direct,other mismatch

@@ -1,0 +1,68 @@
+group,mode,direct,release,count
+Development,Patram,correct,correct,452
+Development,Patram,held,held,11
+Development,Patram,wrong,wrong,49
+Development,guarded,correct,correct,422
+Development,guarded,correct,held,28
+Development,guarded,correct,wrong,2
+Development,guarded,held,correct,3
+Development,guarded,held,held,8
+Development,guarded,wrong,correct,46
+Development,guarded,wrong,held,3
+Development,standard,correct,correct,448
+Development,standard,correct,wrong,4
+Development,standard,held,correct,3
+Development,standard,held,held,8
+Development,standard,wrong,correct,48
+Development,standard,wrong,held,1
+Development,strict,correct,correct,422
+Development,strict,correct,held,30
+Development,strict,held,held,11
+Development,strict,wrong,held,49
+Goods receipt,Patram,correct,correct,1
+Goods receipt,guarded,correct,correct,1
+Goods receipt,standard,correct,correct,1
+Goods receipt,strict,correct,correct,1
+Holdout,Patram,correct,correct,217
+Holdout,Patram,wrong,wrong,39
+Holdout,guarded,correct,correct,188
+Holdout,guarded,correct,held,28
+Holdout,guarded,correct,wrong,1
+Holdout,guarded,wrong,correct,32
+Holdout,guarded,wrong,held,4
+Holdout,guarded,wrong,wrong,3
+Holdout,standard,correct,correct,209
+Holdout,standard,correct,held,6
+Holdout,standard,correct,wrong,2
+Holdout,standard,wrong,correct,32
+Holdout,standard,wrong,held,3
+Holdout,standard,wrong,wrong,4
+Holdout,strict,correct,correct,188
+Holdout,strict,correct,held,29
+Holdout,strict,wrong,held,36
+Holdout,strict,wrong,wrong,3
+Invoice,Patram,correct,correct,5
+Invoice,guarded,correct,correct,5
+Invoice,standard,correct,correct,5
+Invoice,strict,correct,correct,5
+Purchase order,Patram,correct,correct,5
+Purchase order,guarded,correct,correct,5
+Purchase order,standard,correct,correct,5
+Purchase order,strict,correct,correct,5
+Stress,Patram,correct,correct,284
+Stress,Patram,held,held,16
+Stress,Patram,wrong,wrong,20
+Stress,guarded,correct,correct,262
+Stress,guarded,correct,held,17
+Stress,guarded,correct,wrong,5
+Stress,guarded,held,held,16
+Stress,guarded,wrong,held,20
+Stress,standard,correct,correct,277
+Stress,standard,correct,wrong,7
+Stress,standard,held,held,16
+Stress,standard,wrong,held,16
+Stress,standard,wrong,wrong,4
+Stress,strict,correct,correct,262
+Stress,strict,correct,held,22
+Stress,strict,held,held,16
+Stress,strict,wrong,held,20

@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.env*
+*.pyc
+results10/
+Pramaan_run.json
+rerun.json
+.git
