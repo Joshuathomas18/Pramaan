@@ -70,3 +70,27 @@ document.addEventListener('click',e=>{
  dialog('Incorrect release · '+id,`<p>${esc(x.r)} · ${esc(x.c)}</p><strong>Reference · ${esc(p.gold[i])}</strong><p>Check the exact text, row alignment and neighbouring columns. The cause of this live mismatch is unconfirmed.</p><img style="width:100%" alt="Source for the selected field" src="assets/${id.replace(/^d/,'')}.webp">`)
  }
 })
+
+function benchmarkPanel(split){
+ const all=split==='all', pages=live12.filter(r=>all||r[0][0]==='h')
+ const calc=j=>{
+  const s=pages.map(r=>r[j]).join(''), n=s.length, c=s.split('C').length-1,e=s.split('E').length-1
+  return {n,c,e,a:pct(c/n),p:pct(c/(c+e)),v:pct((c+e)/n),held:n-c-e}
+ }
+ const d=calc(4),v=calc(5)
+ return `<div class="benchHead"><div class="eyebrow blue">Track 03 &nbsp; / &nbsp; <a href="https://huggingface.co/datasets/terryoo/TableVQA-Bench" target="_blank" rel="noopener">TableVQA-Bench ↗</a> · Adapted subset</div>
+ <div class="benchSwitch" role="group" aria-label="Evaluation split"><button data-set="all" aria-pressed="${all}">All 416</button><button data-set="h" aria-pressed="${!all}">Holdout 256</button></div></div>
+ <div class="benchGrid"><div><h1>${((1-v.e/d.e)*100).toFixed(1)}% fewer<br><span class="blue">silent errors</span></h1>
+ <p>A silent error is a wrong answer released without review. Both methods use Patram 1.5-7B.</p></div>
+ <div class="benchChart" aria-live="polite"><div class="benchLabels"><span>Method</span><span>Silent errors ↓</span><span>Correct</span><span>Precision</span><span>Coverage</span></div>
+ ${[d,v].map((m,i)=>`<div class="benchLine"><strong>${i?'Pramaan':'Direct Patram'}</strong><span class="benchBar"><i style="width:${m.e/d.e*100}%"></i><b>${m.e}</b></span><span>${m.c}</span><span>${m.p}</span><span>${m.v}</span></div>`).join('')}
+ <div class="benchNote">${v.n} lookups on ${pages.length} previously tested tables · ${all?'256 holdout + 160 development':'Original holdout only'}<br>Pramaan sent ${v.held} to review. Direct Patram abstained ${all?'once':'zero times'}.</div></div></div>
+ <div class="bar12 benchLinks">${button('proof:'+split,'Inspect '+v.e+' failures '+I('right'),'primary')}<a href="https://pramaan-patram-92.lenskart-vis-3085.chatgpt.site/demo.html" target="_blank" rel="noopener">Watch demo · 2:15 ↗</a><a href="https://github.com/Joshuathomas18/Pramaan" target="_blank" rel="noopener">GitHub ↗</a><a href="https://pramaan-patram-92.lenskart-vis-3085.chatgpt.site/Pramaan12_evaluation.zip">Evaluation kit ↓</a></div>`
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#benchPanel [data-set]')
+ if(!b)return
+ const section=b.closest('section'),key=b.dataset.set
+ section.innerHTML=benchmarkPanel(key)
+ section.querySelector('[data-set="'+key+'"]').focus({preventScroll:true})
+})

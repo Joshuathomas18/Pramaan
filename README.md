@@ -2,7 +2,7 @@
 
 [Website](https://pramaan-patram-92.lenskart-vis-3085.chatgpt.site) · [Live upload](https://joshzuzuzzu-pramaan-patram.hf.space/) · [Space code](https://huggingface.co/spaces/JOSHZUZUZZU/pramaan-patram/tree/main)
 
-[Watch the 2 min 15 s demo](Pramaan12_demo.mp4) · [Read the two-page report](Pramaan12_submission.pdf) · [Walkthrough](DEMO.md)
+[Watch the 2 min 15 s demo](https://pramaan-patram-92.lenskart-vis-3085.chatgpt.site/demo.html) · [Read the two-page report](Pramaan12_submission.pdf) · [Walkthrough](DEMO.md)
 
 Pramaan checks whether a value belongs to the requested row and column before releasing it. Start with the Health Care Index example. A direct read gives 82.40 where the table says 92.40.
 

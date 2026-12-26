@@ -5,3 +5,20 @@
 .box12{padding:20px;margin:16px 0}.box12 table{width:100%}.box12 td,.box12 th{padding:12px;text-align:left}.box12 h2{margin:0 0 14px}.box12 .sub12{font-size:14px}
 #assist12{background:#edf5fc;padding:14px;border-radius:14px;margin:12px 0}#assist12 input{padding:9px;border:1px solid #bfccd9;border-radius:8px;background:white;width:100%;min-width:0}#assist12 button{margin:6px 0}#assist12 small{display:block;line-height:1.45}.pair12{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bar12 button{padding-left:0}
 @media(max-width:780px){.counts12{gap:10px}.counts12 div{padding-left:8px}.bar12{gap:10px}.box12{padding:10px}.lead12 h1{font-size:34px}}
+
+.benchHead,.benchSwitch,.benchBar{display:flex;align-items:center}.benchHead{justify-content:space-between;flex-wrap:wrap;gap:10px}
+.benchHead a{color:inherit;text-underline-offset:3px}.benchSwitch{background:#e7eef4;border-radius:40px;padding:3px}
+.benchSwitch button{border:0;background:none;border-radius:36px;padding:7px 15px;font-weight:600;font-size:13px}
+.benchSwitch [aria-pressed=true]{background:#143957;color:white}
+.benchGrid{display:grid;grid-template-columns:34% 1fr;align-items:center;gap:3%;margin:12px 0}
+.benchGrid h1{font-size:clamp(36px,4vw,59px);line-height:1.02;letter-spacing:-.052em;margin:0}
+.benchGrid p,.benchNote{font-size:14px;color:#495969;line-height:1.5;margin:12px 0 0}
+.benchChart{background:#ffffffed;border:1px solid #d8e1e7;border-radius:20px;padding:15px 22px;box-shadow:0 5px 15px #162d4606;font-variant-numeric:tabular-nums}
+.benchLabels,.benchLine{display:grid;grid-template-columns:1.4fr 2fr .8fr 1fr 1fr;gap:10px;text-align:right;align-items:center}
+.benchLabels{font-size:12px;color:#526577;padding-bottom:7px}.benchLine{font-size:15px;padding:11px 0;border-top:1px solid #e5ebef}
+.benchChart span:nth-child(-n+2),.benchLine strong{text-align:left}.benchBar{gap:9px;padding-right:28px;color:#a44524}.benchBar i{flex:none;height:12px;background:#d9754e;border-radius:4px}
+.benchLine:nth-child(3),.benchLine:nth-child(3) .benchBar{color:#07569d;font-weight:700}.benchLine:nth-child(3) i{background:#07569d}
+.benchNote{border-top:1px solid #e5ebef;padding-top:8px;margin:0;font-size:13px}
+@media(max-width:990px){.benchGrid{grid-template-columns:1fr;gap:12px}.benchGrid br:first-child{display:none}.benchGrid h1 span:before{content:' '}.benchNote br{display:block!important}}
+@media(max-width:600px){.benchChart{padding:12px 9px}.benchLine,.benchLabels{font-size:11px;gap:4px;grid-template-columns:1.15fr 1.2fr .8fr 1fr 1fr}.benchBar{padding-right:16px;gap:3px}.benchLinks{gap:10px;font-size:12px}.benchNote{font-size:12px}}
+.bar12 button.primary,.bar12 button.outline{padding-inline:18px!important;justify-content:center}
